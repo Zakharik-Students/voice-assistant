@@ -7,9 +7,6 @@ def request(client, text: str) -> str:
     
     response = client.chat.completions.create(
         model=CHAT_MODEL_NAME,
-        messages=[
-            {"role": "user", "content": text}
-        ]
-    )
+        messages=text)
 
     return response.choices[0].message.content
