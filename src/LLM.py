@@ -1,9 +1,6 @@
-import os
 from openai import OpenAI
 from dotenv import load_dotenv
 from config import CHAT_MODEL_NAME, CHAT_MODEL_URL
-
-load_dotenv()
 
 
 def request(client, text: str) -> str:
