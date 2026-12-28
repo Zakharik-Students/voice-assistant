@@ -17,7 +17,21 @@ take input by voice and get voice action output.
 
 # Progect structure
 
-    ------SOON-------
+    src/
+        config.py       # contain names and links
+        record.py       # make record -> path to WAV file
+        STT.py          # become record to text  -> text
+        LLM.py          # make request  -> text 
+        TTS.py          # become text to speach 
+        init.py
+        cli.py          # main loop and contain current session history
+    main.py
+    .env.exmple
+    .gitignore
+    README.md
+    
+
+        
 
 
 # Instruction
