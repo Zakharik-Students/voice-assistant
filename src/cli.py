@@ -1,5 +1,9 @@
 from config import get_client
 from LLM import request
+from record import get_record
+from TTS import tts
+from STT import stt
+
 
 messages = [{"role": "system",
              "content": "answer so that it is convenient to listen"}]
@@ -8,12 +12,16 @@ client = get_client()
 
 def main_loop():
     while True:
-        user_input = str(input(">>> "))
+        user_input = input("Type any key to start record...")
         if user_input.lower() == "q":
             break
-        messages.append({"role": "user", "content": user_input})
+        record = get_record()
+        text = stt(record)
+        print(">>>", text)
+        messages.append({"role": "user", "content": text})
         response = request(client, messages)
         print(f"\nAI: {response}")
+        tts(response)
         messages.append({"role": "assistant", "content": response}) 
 
 main_loop()
