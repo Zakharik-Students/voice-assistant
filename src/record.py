@@ -21,7 +21,7 @@ def get_record() -> bytes:
         dtype="int16", 
         callback=callback
     ):
-        input("Recording... Press enter to stop. \n")
+        input()
 
     audio_data = np.concatenate(frames, axis=0)
     
