@@ -1,3 +1,4 @@
+import sys
 from src.config import get_client
 from src.LLM import request
 from src.record import get_record
@@ -11,17 +12,18 @@ messages = [{"role": "system",
 client = get_client()
 
 def main_loop():
-    while True:
-        user_input = input("Type any key to start record...")
-        if user_input.lower() == "q":
-            break
-        record = get_record()
-        text = stt(record)
-        print(">>>", text)
-        messages.append({"role": "user", "content": text})
-        response = request(client, messages)
-        print(f"\nAI: {response}")
-        tts(response)
-        messages.append({"role": "assistant", "content": response}) 
-
+    try:
+        while True:
+            user_input = input("Type any key to start record...")
+            record = get_record()
+            text = stt(record)
+            print(">>>", text)
+            messages.append({"role": "user", "content": text})
+            response = request(client, messages)
+            print(f"\nAI: {response}")
+            tts(response)
+            messages.append({"role": "assistant", "content": response}) 
+    except KeyboardInterrupt:
+        print("Ended...")
+        sys.exit(0)
 main_loop()
