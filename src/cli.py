@@ -1,8 +1,8 @@
-from config import get_client
-from LLM import request
-from record import get_record
-from TTS import tts
-from STT import stt
+from src.config import get_client
+from src.LLM import request
+from src.record import get_record
+from src.TTS import tts
+from src.STT import stt
 
 
 messages = [{"role": "system",
