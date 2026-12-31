@@ -27,6 +27,7 @@ take input by voice and get voice action output.
         STT.py          # become record to text  -> text
         LLM.py          # make request  -> text 
         TTS.py          # become text to speach 
+        interface.py    # contain messages and interface (rich lib)
         __init__.py
         cli.py          # main loop and contain current session history
     main.py
