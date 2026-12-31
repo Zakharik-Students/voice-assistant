@@ -9,6 +9,7 @@ CHANNELS = 1
 
 
 def get_record() -> bytes:
+    stop_record = False
     frames = []
 
     def callback(indata, frame_count, time_info, status):
@@ -21,7 +22,10 @@ def get_record() -> bytes:
         dtype="int16", 
         callback=callback
     ):
-        input()
+        user_inp = input()
+        
+        if user_inp.lower() == "q":
+            stop_record = True
 
     audio_data = np.concatenate(frames, axis=0)
     
@@ -32,4 +36,4 @@ def get_record() -> bytes:
         wf.setframerate(SAMPLE_RATE)
         wf.writeframes(audio_data.tobytes())
 
-    return buffer.getvalue()
+    return buffer.getvalue(), stop_record
