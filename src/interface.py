@@ -29,3 +29,5 @@ def end_mess() -> None:
     print()
     console.print("\n[italic red]Ended...[/italic red]", end='\n')
 
+def empty_mess() -> None:
+    console.print("\n[bold red]Empty record, check your microphone.[/]")
