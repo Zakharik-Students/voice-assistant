@@ -2,28 +2,23 @@ import io
 import wave
 import numpy as np
 import sounddevice as sd
-
-# audio settings
-SAMPLE_RATE = 16000
-CHANNELS = 1
+from src.config import SAMPLE_RATE, CHANNELS
 
 
-def get_record() -> bytes:
+def get_record() -> tuple[bytes, bool]:
     stop_record = False
     frames = []
 
     def callback(indata, frame_count, time_info, status):
         frames.append(indata.copy())
 
-
     with sd.InputStream(
         samplerate=SAMPLE_RATE,
         channels=CHANNELS,
         dtype="int16", 
-        callback=callback
+        callback=callback,
     ):
         user_inp = input()
-        
         if user_inp.lower() == "q":
             stop_record = True
 

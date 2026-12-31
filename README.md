@@ -24,9 +24,9 @@ take input by voice and get voice action output.
     src/
         config.py       # contain names and links
         record.py       # make record -> path to WAV file
-        STT.py          # become record to text  -> text
-        LLM.py          # make request  -> text 
-        TTS.py          # become text to speach 
+        stt.py          # become record to text  -> text
+        llm.py          # make request  -> text 
+        tts.py          # become text to speach 
         interface.py    # contain messages and interface (rich lib)
         __init__.py
         cli.py          # main loop and contain current session history

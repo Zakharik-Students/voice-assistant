@@ -6,6 +6,8 @@ from dotenv import load_dotenv
 CHAT_MODEL_NAME="deepseek-chat"
 CHAT_MODEL_URL="https://api.deepseek.com"
 
+
+# AI connect
 load_dotenv()
 
 def get_client():
@@ -15,3 +17,7 @@ def get_client():
     )
     return client
 
+
+# record settings
+SAMPLE_RATE = 16000
+CHANNELS = 1

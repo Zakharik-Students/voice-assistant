@@ -1,12 +1,15 @@
 from rich.console import Console
 from rich.rule import Rule
 
+
 console = Console()
 
 def start_mess() -> None:
     print()
-    console.rule("[italic yellow]Voice-Assistant[/italic yellow]",
-        style="cyan")
+    console.rule(
+        "[italic yellow]Voice-Assistant[/italic yellow]",
+        style="cyan",
+    )
 
 def ai_mess(content: str) -> None:
     console.print(f"[italic cyan]>>> {content}")
@@ -19,7 +22,8 @@ def separate() -> None:
 
 def record_mess() -> None:
     console.print(
-        "[italic red]Type any key to start record...[/italic red]", end=''
+        "[italic red]Type any key to start record...[/italic red]",
+        end='',
     ) 
 
 def recording_mess() -> None:
