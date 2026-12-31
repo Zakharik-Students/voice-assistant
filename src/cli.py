@@ -1,6 +1,7 @@
 import sys
 from src.interface import start_mess, ai_mess, user_mess, separate
-from src.interface import record_mess, recording_mess, end_mess
+from src.interface import record_mess, recording_mess, end_mess, empty_mess
+from macbook_ai._exceptions import RecognitionError
 from src.config import get_client
 from src.LLM import request
 from src.record import get_record
@@ -20,8 +21,14 @@ def main():
             record_mess()
             input()
             recording_mess()
-            record = get_record()
-            text = stt(record)
+            record, record_stop = get_record()
+            if record_stop:
+                continue
+            try:
+                text = stt(record)
+            except RecognitionError:
+                empty_mess()
+                sys.exit(1)
             user_mess(text)
             messages.append({"role": "user", "content": text})
             response = request(client, messages)
