@@ -9,6 +9,6 @@ def stt(audio_bytes: bytes) -> str:
     with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
         tmp.write(audio_bytes)
         tmp.flush()
-        return recognizer.recognize_file(tmp.name) 
-
+        return recognizer.recognize_file(tmp.name)
+        
 
